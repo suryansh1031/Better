@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BETTER — Architecture Overview</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f0f4f8;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --muted: #64748b;
+    --arrow: #94a3b8;
+
+    --l1: #3b82f6; --l1bg: #eff6ff;
+    --l2: #8b5cf6; --l2bg: #f5f3ff;
+    --l3: #06b6d4; --l3bg: #ecfeff;
+    --l4: #10b981; --l4bg: #ecfdf5;
+    --l5: #f59e0b; --l5bg: #fffbeb;
+    --l6: #ef4444; --l6bg: #fef2f2;
+    --l7: #6366f1; --l7bg: #eef2ff;
+    --l8: #0ea5e9; --l8bg: #f0f9ff;
+    --l9: #a855f7; --l9bg: #faf5ff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    padding: 40px 24px 60px;
+    min-height: 100vh;
+  }
+
+  .page {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .header-badge {
+    display: inline-block;
+    background: #1e293b;
+    color: #fff;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.5px;
+  }
+  .header h1 span { color: #3b82f6; }
+  .header p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 8px;
+  }
+
+  /* Flow */
+  .flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  /* Layer Card */
+  .layer {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 0;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .layer:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.09); }
+
+  .layer-label {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 20px 20px;
+    border-right: 1.5px solid var(--border);
+    gap: 6px;
+  }
+  .layer-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    opacity: 0.6;
+    text-transform: uppercase;
+  }
+  .layer-name {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .layer-icon {
+    font-size: 22px;
+    margin-bottom: 2px;
+  }
+
+  .layer-body {
+    padding: 18px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Steps inside a layer */
+  .steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 500;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 11px;
+    white-space: nowrap;
+  }
+  .step-arrow {
+    color: var(--arrow);
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .step.decision {
+    border-style: dashed;
+    font-style: italic;
+  }
+  .step.highlight {
+    font-weight: 600;
+  }
+
+  /* Sub-sections */
+  .subsection {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .sub-box {
+    flex: 1;
+    min-width: 150px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 13px;
+  }
+  .sub-box h4 {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .sub-box ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .sub-box ul li {
+    font-size: 12px;
+    color: var(--text);
+    padding-left: 12px;
+    position: relative;
+  }
+  .sub-box ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--muted);
+    font-size: 10px;
+  }
+
+  /* Formula block */
+  .formula {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11.5px;
+    color: #334155;
+  }
+
+  /* Status timeline */
+  .timeline {
+    display: flex;
+    gap: 0;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .t-step {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+  .t-box {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+  }
+  .t-box small {
+    display: block;
+    font-weight: 400;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .t-arr {
+    width: 28px;
+    height: 2px;
+    background: var(--arrow);
+    position: relative;
+    flex-shrink: 0;
+  }
+  .t-arr::after {
+    content: '';
+    position: absolute;
+    right: -1px;
+    top: -4px;
+    border: 5px solid transparent;
+    border-left-color: var(--arrow);
+  }
+
+  /* Connector arrow between layers */
+  .connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    position: relative;
+  }
+  .connector::before {
+    content: '';
+    width: 2px;
+    height: 100%;
+    background: var(--border);
+    position: absolute;
+  }
+  .connector-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--arrow);
+    border: 2px solid var(--bg);
+    z-index: 1;
+  }
+  .connector-label {
+    position: absolute;
+    left: calc(50% + 12px);
+    font-size: 10.5px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    white-space: nowrap;
+  }
+
+  /* Color themes per layer */
+  .l1 .layer-label { background: var(--l1bg); color: var(--l1); border-right-color: #bfdbfe; }
+  .l2 .layer-label { background: var(--l2bg); color: var(--l2); border-right-color: #ddd6fe; }
+  .l3 .layer-label { background: var(--l3bg); color: var(--l3); border-right-color: #a5f3fc; }
+  .l4 .layer-label { background: var(--l4bg); color: var(--l4); border-right-color: #a7f3d0; }
+  .l5 .layer-label { background: var(--l5bg); color: var(--l5); border-right-color: #fde68a; }
+  .l6 .layer-label { background: var(--l6bg); color: var(--l6); border-right-color: #fecaca; }
+  .l7 .layer-label { background: var(--l7bg); color: var(--l7); border-right-color: #c7d2fe; }
+  .l8 .layer-label { background: var(--l8bg); color: var(--l8); border-right-color: #bae6fd; }
+  .l9 .layer-label { background: var(--l9bg); color: var(--l9); border-right-color: #e9d5ff; }
+
+  .l1 { border-color: #bfdbfe; }
+  .l2 { border-color: #ddd6fe; }
+  .l3 { border-color: #a5f3fc; }
+  .l4 { border-color: #a7f3d0; }
+  .l5 { border-color: #fde68a; }
+  .l6 { border-color: #fecaca; }
+  .l7 { border-color: #c7d2fe; }
+  .l8 { border-color: #bae6fd; }
+  .l9 { border-color: #e9d5ff; }
+
+  .step.c1 { border-color: #bfdbfe; background: var(--l1bg); }
+  .step.c2 { border-color: #ddd6fe; background: var(--l2bg); }
+  .step.c3 { border-color: #a5f3fc; background: var(--l3bg); }
+  .step.c4 { border-color: #a7f3d0; background: var(--l4bg); }
+  .step.c5 { border-color: #fde68a; background: var(--l5bg); }
+  .step.c6 { border-color: #fecaca; background: var(--l6bg); }
+  .step.c7 { border-color: #c7d2fe; background: var(--l7bg); }
+  .step.c8 { border-color: #bae6fd; background: var(--l8bg); }
+  .step.c9 { border-color: #e9d5ff; background: var(--l9bg); }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.5px;
+  }
+
+  .feedback-loop {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fdf4ff;
+    border: 1.5px dashed #d8b4fe;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 12.5px;
+    color: #7c3aed;
+    font-weight: 500;
+    margin-top: 8px;
+  }
+  .feedback-loop span { font-size: 16px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="header-badge">PLATFORM ARCHITECTURE v2.1</div>
+    <h1><span>BETTER</span> — How It Works</h1>
+    <p>Broadcast · Elevate · Track · Transparent · Emergency · Responses</p>
+  </div>
+
+  <div class="flow">
+
+    <!-- LAYER 1 -->
+    <div class="layer l1">
+      <div class="layer-label">
+        <div class="layer-icon">📱</div>
+        <div class="layer-num">Layer 1</div>
+        <div class="layer-name">User Interaction</div>
+      </div>
+      <div class="layer-body">
+        <div class="steps">
+          <div class="step c1">Launch App</div>
+          <div class="step-arrow">→</div>
+          <div class="step c1">Authenticate (OTP / OAuth)</div>
+          <div class="step-arrow">→</div>
+          <div class="step c1">JWT Token Issued</div>
+          <div class="step-arrow">→</div>
+          <div class="step c1">Select Report Type</div>
+          <div class="step-arrow">→</div>
+          <div class="step c1">Add Text + Media</div>
+          <div class="step-arrow">→</div>
+          <div class="step c1">📍 GPS Captured</div>
+          <div class="step-arrow">→</div>
+          <div class="step c1 highlight">Submit Report</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="connector"><div class="connector-dot"></div><div class="connector-label">HTTP Request</div></div>
+
+    <!-- LAYER 2 -->
+    <div class="layer l2">
+      <div class="layer-label">
+        <div class="layer-icon">🔐</div>
+        <div class="layer-num">Layer 2</div>
+        <div class="layer-name">API Gateway &amp; Validation</div>
+      </div>
+      <div class="layer-body">
+        <div class="steps">
+          <div class="step c2">Token Check</div>
+          <div class="step-arrow">→</div>
+          <div class="step c2">Rate Limiting</div>
+          <div class="step-arrow">→</div>
+          <div class="step c2">Input Sanitization</div>
+          <div class="step-arrow">→</div>
+          <div class="step c2">Metadata Extraction</div>
+          <div class="step-arrow">→</div>
+          <div class="step c2 decision">Valid?</div>
+        </div>
+        <div class="steps">
+          <div class="step" style="background:#fef2f2;border-color:#fecaca;color:#dc2626;">✗ Invalid → 400 Rejected</div>
+          <div class="step-arrow" style="color:#ccc;">|</div>
+          <div class="step c2 highlight">✓ Valid → Forward to AI Engine</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="connector"><div class="connector-dot"></div><div class="connector-label">Validated Payload</div></div>
+
+    <!-- LAYER 3 -->
+    <div class="layer l3">
+      <div class="layer-label">
+        <div class="layer-icon">🤖</div>
+        <div class="layer-num">Layer 3</div>
+        <div class="layer-name">AI Processing Engine</div>
+      </div>
+      <div class="layer-body">
+        <div class="subsection">
+          <div class="sub-box">
+            <h4>NLP Classification</h4>
+            <ul>
+              <li>Incident type detection</li>
+              <li>Keyword extraction</li>
+              <li>Semantic context parsing</li>
+              <li>Sentiment &amp; urgency score</li>
+            </ul>
+          </div>
+          <div class="sub-box">
+            <h4>Credibility Check</h4>
+            <ul>
+              <li>User reputation history</li>
+              <li>Confidence score [0.0–1.0]</li>
+            </ul>
+          </div>
+          <div class="sub-box">
+            <h4>Anomaly Detection</h4>
+            <ul>
+              <li>Burst / spike detection</li>
+              <li>Bot pattern recognition</li>
+              <li>Geographic outlier check</li>
+            </ul>
+          </div>
+        </div>
+        <div class="formula">Severity = Σ(wᵢ·keywordᵢ) + Context Intensity + Sentiment Polarity</div>
+      </div>
+    </div>
+
+    <div class="connector"><div class="connector-dot"></div><div class="connector-label">Scored + Tagged Report</div></div>
+
+    <!-- LAYER 4 -->
+    <div class="layer l4">
+      <div class="layer-label">
+        <div class="layer-icon">🗺️</div>
+        <div class="layer-num">Layer 4</div>
+        <div class="layer-name">Geospatial Processing</div>
+      </div>
+      <div class="layer-body">
+        <div class="steps">
+          <div class="step c4">Validate GPS (WGS84)</div>
+          <div class="step-arrow">→</div>
+          <div class="step c4">Geo Index (H3 Hex Grid)</div>
+          <div class="step-arrow">→</div>
+          <div class="step c4">Haversine Distance Calc</div>
+          <div class="step-arrow">→</div>
+          <div class="step c4">Proximity Zone Filter</div>
+          <div class="step-arrow">→</div>
+          <div class="step c4 highlight">Compile Subscriber List</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="connector"><div class="connector-dot"></div><div class="connector-label">Geo-tagged Incident</div></div>
+
+    <!-- LAYER 5 -->
+    <div class="layer l5">
+      <div class="layer-label">
+        <div class="layer-icon">⚡</div>
+        <div class="layer-num">Layer 5</div>
+        <div class="layer-name">Priority &amp; Escalation</div>
+      </div>
+      <div class="layer-body">
+        <div class="formula" style="margin-bottom:10px;">Priority P = (Severity·α) + (Credibility·β) + (Time·γ) + (Density·δ)</div>
+        <div class="subsection">
+          <div class="sub-box">
+            <h4>Community Validation</h4>
+            <ul>
+              <li>Upvotes / downvotes</li>
+              <li>Trust-weighted engagement</li>
+              <li>Dynamic score recalculation</li>
+            </ul>
+          </div>
+          <div class="sub-box">
+            <h4>Escalation Gates</h4>
+            <ul>
+              <li>Threshold 1 → 20km alert radius</li>
+              <li>Threshold 2 → City-wide emergency</li>
+              <li>Exponential time-decay applied</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="connector"><div class="connector-dot"></div><div class="connector-label">Priority Score + Escalation Level</div></div>
+
+    <!-- LAYER 6 -->
+    <div class="layer l6">
+      <div class="layer-label">
+        <div class="layer-icon">🔔</div>
+        <div class="layer-num">Layer 6</div>
+        <div class="layer-name">Notification System</div>
+      </div>
+      <div class="layer-body">
+        <div class="steps">
+          <div class="step c6">Filter Active Devices</div>
+          <div class="step-arrow">→</div>
+          <div class="step c6">Determine Alert Level</div>
+          <div class="step-arrow">→</div>
+          <div class="step c6">Push (FCM / APNs)</div>
+          <div class="step-arrow">→</div>
+          <div class="step c6">In-App Real-time Alert</div>
+          <div class="step-arrow">→</div>
+          <div class="step c6 highlight">🚨 Siren UI (High Priority)</div>
+        </div>
+        <div class="steps" style="margin-top:4px;">
+          <div class="step" style="font-size:11.5px;color:#64748b;">L1 → Local &nbsp;|&nbsp; L2 → Regional &nbsp;|&nbsp; L3 → Emergency Broadcast</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="connector"><div class="connector-dot"></div><div class="connector-label">Incident Registered</div></div>
+
+    <!-- LAYER 7 -->
+    <div class="layer l7">
+      <div class="layer-label">
+        <div class="layer-icon">📋</div>
+        <div class="layer-num">Layer 7</div>
+        <div class="layer-name">Civic Lifecycle Management</div>
+      </div>
+      <div class="layer-body">
+        <div class="timeline">
+          <div class="t-step">
+            <div class="t-box" style="border-color:#fde68a;background:#fffbeb;">🟡 Open<small>Timestamped</small></div>
+          </div>
+          <div class="t-arr"></div>
+          <div class="t-step">
+            <div class="t-box" style="border-color:#bae6fd;background:#f0f9ff;">🔵 In Progress<small>Authority + ETA</small></div>
+          </div>
+          <div class="t-arr"></div>
+          <div class="t-step">
+            <div class="t-box" style="border-color:#bbf7d0;background:#f0fdf4;">🟢 Resolution<small>Evidence + Vote</small></div>
+          </div>
+          <div class="t-arr"></div>
+          <div class="t-step">
+            <div class="t-box" style="border-color:#e2e8f0;background:#f8fafc;">⚫ Resolved<small>Score + Archive</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="connector"><div class="connector-dot"></div><div class="connector-label">Lifecycle Metrics</div></div>
+
+    <!-- LAYER 8 -->
+    <div class="layer l8">
+      <div class="layer-label">
+        <div class="layer-icon">📊</div>
+        <div class="layer-num">Layer 8</div>
+        <div class="layer-name">Analytics &amp; Smart City Intel</div>
+      </div>
+      <div class="layer-body">
+        <div class="subsection">
+          <div class="sub-box">
+            <h4>Tracking</h4>
+            <ul>
+              <li>Escalation frequency</li>
+              <li>Response time (SLA)</li>
+              <li>Incident metadata (Kafka)</li>
+            </ul>
+          </div>
+          <div class="sub-box">
+            <h4>Risk Detection</h4>
+            <ul>
+              <li>High-risk zone clusters</li>
+              <li>Predictive risk model (24h/7d)</li>
+              <li>Feature vectors → ML pipeline</li>
+            </ul>
+          </div>
+        </div>
+        <div class="feedback-loop">
+          <span>🔁</span> Training data feedback loop — incident corpus &amp; labels sent to AI Model Retraining
+        </div>
+      </div>
+    </div>
+
+    <div class="connector"><div class="connector-dot"></div><div class="connector-label">Training Data</div></div>
+
+    <!-- LAYER 9 -->
+    <div class="layer l9">
+      <div class="layer-label">
+        <div class="layer-icon">🧠</div>
+        <div class="layer-num">Layer 9</div>
+        <div class="layer-name">AI Model Lifecycle</div>
+      </div>
+      <div class="layer-body">
+        <div class="steps">
+          <div class="step c9">Data Collection</div>
+          <div class="step-arrow">→</div>
+          <div class="step c9">Pre-process &amp; Augment</div>
+          <div class="step-arrow">→</div>
+          <div class="step c9">Feature Engineering (TF-IDF, Embeddings)</div>
+          <div class="step-arrow">→</div>
+          <div class="step c9">Train (XGBoost + BERT + RL)</div>
+          <div class="step-arrow">→</div>
+          <div class="step c9">Validate (F1, AUC, Fairness)</div>
+          <div class="step-arrow">→</div>
+          <div class="step c9 highlight">Deploy (Blue-Green / Canary)</div>
+        </div>
+        <div class="feedback-loop" style="background:#faf5ff;border-color:#d8b4fe;">
+          <span>🔄</span> Drift detection triggers continuous retraining — MLflow + Kubeflow pipeline loops back to Layer 3
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end .flow -->
+
+  <div class="footer">BETTER PLATFORM — ARCHITECTURE v2.1 — ENTERPRISE EDITION — 2026</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BETTER — Enterprise System Architecture</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Orbitron:wght@700;900&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #020810; font-family: 'Share Tech Mono', monospace; overflow-x: auto; }
+  .wrapper { min-width: 1760px; padding: 30px 20px 60px; }
+  .title-bar {
+    text-align: center;
+    padding: 28px 0 22px;
+    border-bottom: 1px solid #1a3a5c;
+    margin-bottom: 30px;
+  }
+  .title-bar h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: #e0f0ff;
+    letter-spacing: 4px;
+    text-shadow: 0 0 30px rgba(100,180,255,0.6);
+  }
+  .title-bar h1 span { color: #38bdf8; }
+  .title-bar p {
+    font-family: 'Share Tech Mono', monospace;
+    color: #4a7a9b;
+    font-size: 11px;
+    margin-top: 6px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  svg { display: block; }
+  text { font-family: 'Share Tech Mono', monospace; }
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="title-bar">
+    <h1><span>BETTER</span> — Enterprise System Architecture</h1>
+    <p>Broadcast · Elevate · Track · Transparent · Emergency · Responses &nbsp;|&nbsp; Multi-Layer Platform Architecture v2.1</p>
+  </div>
+
+<svg width="1720" height="3060" viewBox="0 0 1720 3060" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <!-- Arrow markers -->
+  <marker id="arr-white" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+    <path d="M0,0 L0,6 L8,3 z" fill="#94a3b8"/>
+  </marker>
+  <marker id="arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+    <path d="M0,0 L0,6 L8,3 z" fill="#38bdf8"/>
+  </marker>
+  <marker id="arr-purple" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+    <path d="M0,0 L0,6 L8,3 z" fill="#a78bfa"/>
+  </marker>
+  <marker id="arr-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+    <path d="M0,0 L0,6 L8,3 z" fill="#f87171"/>
+  </marker>
+  <marker id="arr-teal" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+    <path d="M0,0 L0,6 L8,3 z" fill="#34d399"/>
+  </marker>
+  <marker id="arr-orange" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+    <path d="M0,0 L0,6 L8,3 z" fill="#fb923c"/>
+  </marker>
+  <marker id="arr-sky" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+    <path d="M0,0 L0,6 L8,3 z" fill="#7dd3fc"/>
+  </marker>
+  <marker id="arr-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+    <path d="M0,0 L0,6 L8,3 z" fill="#4ade80"/>
+  </marker>
+  <marker id="arr-violet" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+    <path d="M0,0 L0,6 L8,3 z" fill="#c084fc"/>
+  </marker>
+  <marker id="arr-indigo" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+    <path d="M0,0 L0,6 L8,3 z" fill="#818cf8"/>
+  </marker>
+  <marker id="arr-yellow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+    <path d="M0,0 L0,6 L8,3 z" fill="#facc15"/>
+  </marker>
+  <marker id="arr-feedback" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+    <path d="M0,0 L0,6 L8,3 z" fill="#f472b6"/>
+  </marker>
+
+  <!-- Gradients for layer backgrounds -->
+  <linearGradient id="grad-l1" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" style="stop-color:#070f22"/>
+    <stop offset="100%" style="stop-color:#0a1833"/>
+  </linearGradient>
+  <linearGradient id="grad-l2" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" style="stop-color:#0e0720"/>
+    <stop offset="100%" style="stop-color:#180a35"/>
+  </linearGradient>
+  <linearGradient id="grad-l3" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" style="stop-color:#150507"/>
+    <stop offset="100%" style="stop-color:#200a0a"/>
+  </linearGradient>
+  <linearGradient id="grad-l4" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" style="stop-color:#041410"/>
+    <stop offset="100%" style="stop-color:#071f18"/>
+  </linearGradient>
+  <linearGradient id="grad-l5" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" style="stop-color:#160c02"/>
+    <stop offset="100%" style="stop-color:#1e1004"/>
+  </linearGradient>
+  <linearGradient id="grad-l6" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" style="stop-color:#040d18"/>
+    <stop offset="100%" style="stop-color:#061525"/>
+  </linearGradient>
+  <linearGradient id="grad-l7" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" style="stop-color:#041008"/>
+    <stop offset="100%" style="stop-color:#071a0d"/>
+  </linearGradient>
+  <linearGradient id="grad-l8" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" style="stop-color:#0e0618"/>
+    <stop offset="100%" style="stop-color:#160a22"/>
+  </linearGradient>
+  <linearGradient id="grad-l9" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" style="stop-color:#030612"/>
+    <stop offset="100%" style="stop-color:#05091a"/>
+  </linearGradient>
+
+  <!-- Glow filters -->
+  <filter id="glow-blue">
+    <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+    <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="glow-red">
+    <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+    <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="shadow">
+    <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="rgba(0,0,0,0.6)"/>
+  </filter>
+</defs>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- GLOBAL BACKGROUND -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<rect width="1720" height="3060" fill="#020810"/>
+
+<!-- Grid lines for enterprise feel -->
+<g stroke="#0a1628" stroke-width="1" opacity="0.6">
+  <line x1="0" y1="0" x2="1720" y2="0"/>
+  <line x1="0" y1="100" x2="1720" y2="100"/>
+  <line x1="0" y1="200" x2="1720" y2="200"/>
+</g>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- LAYER 1 — USER INTERACTION (y=0, h=290) -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- Layer background -->
+<rect x="5" y="5" width="1710" height="285" rx="6" fill="url(#grad-l1)" stroke="#1e6ff0" stroke-width="1.5" opacity="0.95"/>
+<rect x="5" y="5" width="185" height="285" rx="6" fill="#0d2a5e" stroke="#1e6ff0" stroke-width="1.5"/>
+
+<!-- Layer label -->
+<text x="97" y="105" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="600" letter-spacing="1">LAYER 1</text>
+<text x="97" y="120" text-anchor="middle" fill="#90c4ff" font-size="9.5" letter-spacing="0.5">USER</text>
+<text x="97" y="133" text-anchor="middle" fill="#90c4ff" font-size="9.5" letter-spacing="0.5">INTERACTION</text>
+<text x="97" y="146" text-anchor="middle" fill="#90c4ff" font-size="9.5" letter-spacing="0.5">LAYER</text>
+
+<!-- ── ROW 1 BOXES ── -->
+<!-- Box helper: each box is w=160 h=52, Row1 y=30, Row2 y=150, centers at y=56 and y=176 -->
+
+<!-- Box 1: User Launches App -->
+<rect x="205" y="30" width="160" height="52" rx="4" fill="#0a1e4a" stroke="#3b82f6" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="285" y="52" text-anchor="middle" fill="#93c5fd" font-size="9.5" font-weight="600">USER LAUNCHES</text>
+<text x="285" y="65" text-anchor="middle" fill="#93c5fd" font-size="9.5" font-weight="600">APPLICATION</text>
+<!-- Arrow → -->
+<line x1="365" y1="56" x2="403" y2="56" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+
+<!-- Box 2: Authentication -->
+<rect x="406" y="30" width="160" height="52" rx="4" fill="#0a1e4a" stroke="#3b82f6" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="486" y="52" text-anchor="middle" fill="#93c5fd" font-size="9.5" font-weight="600">AUTHENTICATION</text>
+<text x="486" y="65" text-anchor="middle" fill="#60a5fa" font-size="8.5">(OTP / OAuth)</text>
+<line x1="566" y1="56" x2="604" y2="56" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+
+<!-- Box 3: JWT Token -->
+<rect x="607" y="30" width="160" height="52" rx="4" fill="#0a1e4a" stroke="#3b82f6" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="687" y="52" text-anchor="middle" fill="#93c5fd" font-size="9.5" font-weight="600">JWT TOKEN</text>
+<text x="687" y="65" text-anchor="middle" fill="#93c5fd" font-size="9.5" font-weight="600">ISSUED</text>
+<line x1="767" y1="56" x2="805" y2="56" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+
+<!-- Box 4: Select Emergency -->
+<rect x="808" y="30" width="175" height="52" rx="4" fill="#0a1e4a" stroke="#3b82f6" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="895" y="52" text-anchor="middle" fill="#93c5fd" font-size="9.5" font-weight="600">SELECT EMERGENCY</text>
+<text x="895" y="65" text-anchor="middle" fill="#60a5fa" font-size="8.5">/ CIVIC REPORT</text>
+
+<!-- L-turn: Row1 end → Row2 start -->
+<path d="M 983,56 L 1006,56 L 1006,150 L 228,150 L 228,170" stroke="#3b82f6" stroke-width="1.5" fill="none" marker-end="url(#arr-blue)" stroke-dasharray="none"/>
+
+<!-- Box 5: Input Text + Media -->
+<rect x="205" y="173" width="160" height="52" rx="4" fill="#0a1e4a" stroke="#3b82f6" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="285" y="195" text-anchor="middle" fill="#93c5fd" font-size="9.5" font-weight="600">INPUT TEXT</text>
+<text x="285" y="208" text-anchor="middle" fill="#93c5fd" font-size="9.5" font-weight="600">+ MEDIA</text>
+<line x1="365" y1="199" x2="403" y2="199" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+
+<!-- Box 6: GPS -->
+<rect x="406" y="173" width="160" height="52" rx="4" fill="#0a1e4a" stroke="#3b82f6" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="486" y="195" text-anchor="middle" fill="#93c5fd" font-size="9.5" font-weight="600">GPS LOCATION</text>
+<text x="486" y="208" text-anchor="middle" fill="#93c5fd" font-size="9.5" font-weight="600">CAPTURE</text>
+<line x1="566" y1="199" x2="604" y2="199" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+
+<!-- Box 7: Emergency Confirmation -->
+<rect x="607" y="173" width="195" height="52" rx="4" fill="#0a1e4a" stroke="#3b82f6" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="704" y="195" text-anchor="middle" fill="#93c5fd" font-size="9.5" font-weight="600">EMERGENCY CONFIRMATION</text>
+<text x="704" y="208" text-anchor="middle" fill="#60a5fa" font-size="8.5">+ LEGAL DISCLAIMER</text>
+<line x1="802" y1="199" x2="840" y2="199" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+
+<!-- Box 8: Submit Report -->
+<rect x="843" y="173" width="160" height="52" rx="4" fill="#1a3a6e" stroke="#60a5fa" stroke-width="2" filter="url(#shadow)"/>
+<text x="923" y="195" text-anchor="middle" fill="#bfdbfe" font-size="9.5" font-weight="600">SUBMIT</text>
+<text x="923" y="208" text-anchor="middle" fill="#bfdbfe" font-size="9.5" font-weight="600">REPORT</text>
+
+<!-- ── Inter-layer arrow L1 → L2 ── -->
+<line x1="923" y1="225" x2="923" y2="287" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-blue)"/>
+<text x="930" y="262" fill="#38bdf8" font-size="9" letter-spacing="1">SUBMIT</text>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- LAYER 2 — API GATEWAY & VALIDATION (y=295, h=230) -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<rect x="5" y="295" width="1710" height="230" rx="6" fill="url(#grad-l2)" stroke="#7c3aed" stroke-width="1.5" opacity="0.95"/>
+<rect x="5" y="295" width="185" height="230" rx="6" fill="#1e0a40" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="97" y="390" text-anchor="middle" fill="#a78bfa" font-size="11" font-weight="600" letter-spacing="1">LAYER 2</text>
+<text x="97" y="405" text-anchor="middle" fill="#c4b5fd" font-size="9.5">API GATEWAY</text>
+<text x="97" y="418" text-anchor="middle" fill="#c4b5fd" font-size="9.5">&amp; VALIDATION</text>
+<text x="97" y="431" text-anchor="middle" fill="#c4b5fd" font-size="9.5">LAYER</text>
+
+<!-- L2 Boxes (y center ~400) -->
+<!-- B1: API Gateway Entry -->
+<rect x="205" y="320" width="155" height="52" rx="4" fill="#130a2a" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="282" y="342" text-anchor="middle" fill="#c4b5fd" font-size="9.5" font-weight="600">API GATEWAY</text>
+<text x="282" y="355" text-anchor="middle" fill="#c4b5fd" font-size="9.5" font-weight="600">ENTRY</text>
+<line x1="360" y1="346" x2="395" y2="346" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#arr-purple)"/>
+
+<!-- B2: Token Validation -->
+<rect x="398" y="320" width="155" height="52" rx="4" fill="#130a2a" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="475" y="342" text-anchor="middle" fill="#c4b5fd" font-size="9.5" font-weight="600">TOKEN</text>
+<text x="475" y="355" text-anchor="middle" fill="#c4b5fd" font-size="9.5" font-weight="600">VALIDATION</text>
+<line x1="553" y1="346" x2="588" y2="346" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#arr-purple)"/>
+
+<!-- B3: Rate Limiting -->
+<rect x="591" y="320" width="155" height="52" rx="4" fill="#130a2a" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="668" y="342" text-anchor="middle" fill="#c4b5fd" font-size="9.5" font-weight="600">RATE</text>
+<text x="668" y="355" text-anchor="middle" fill="#c4b5fd" font-size="9.5" font-weight="600">LIMITING</text>
+<line x1="746" y1="346" x2="781" y2="346" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#arr-purple)"/>
+
+<!-- B4: Input Sanitization -->
+<rect x="784" y="320" width="155" height="52" rx="4" fill="#130a2a" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="861" y="342" text-anchor="middle" fill="#c4b5fd" font-size="9.5" font-weight="600">INPUT</text>
+<text x="861" y="355" text-anchor="middle" fill="#c4b5fd" font-size="9.5" font-weight="600">SANITIZATION</text>
+<line x1="939" y1="346" x2="974" y2="346" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#arr-purple)"/>
+
+<!-- B5: Metadata Extraction -->
+<rect x="977" y="320" width="160" height="52" rx="4" fill="#130a2a" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="1057" y="342" text-anchor="middle" fill="#c4b5fd" font-size="9.5" font-weight="600">METADATA</text>
+<text x="1057" y="355" text-anchor="middle" fill="#c4b5fd" font-size="9.5" font-weight="600">EXTRACTION</text>
+<line x1="1137" y1="346" x2="1172" y2="346" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#arr-purple)"/>
+
+<!-- Decision Diamond -->
+<polygon points="1230,330 1280,346 1230,362 1180,346" fill="#1e0a40" stroke="#a78bfa" stroke-width="2"/>
+<text x="1230" y="343" text-anchor="middle" fill="#e9d5ff" font-size="8.5" font-weight="600">VALID?</text>
+<text x="1230" y="354" text-anchor="middle" fill="#e9d5ff" font-size="7.5">CHECK</text>
+
+<!-- If Invalid → Reject -->
+<path d="M 1230,362 L 1230,430 L 1380,430 L 1380,380" stroke="#ef4444" stroke-width="1.5" fill="none" marker-end="url(#arr-red)" stroke-dasharray="5,3"/>
+<rect x="1400" y="415" width="110" height="35" rx="4" fill="#2a0505" stroke="#ef4444" stroke-width="1.5"/>
+<text x="1455" y="429" text-anchor="middle" fill="#fca5a5" font-size="8.5" font-weight="600">REJECT &amp;</text>
+<text x="1455" y="441" text-anchor="middle" fill="#fca5a5" font-size="8.5">RESPOND 400</text>
+<text x="1310" y="425" fill="#ef4444" font-size="8.5" font-weight="600">INVALID</text>
+
+<!-- If Valid → Forward -->
+<line x1="1280" y1="346" x2="1520" y2="346" stroke="#4ade80" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+<rect x="1523" y="320" width="160" height="52" rx="4" fill="#071a0d" stroke="#22c55e" stroke-width="1.5"/>
+<text x="1603" y="342" text-anchor="middle" fill="#86efac" font-size="9.5" font-weight="600">FORWARD TO</text>
+<text x="1603" y="355" text-anchor="middle" fill="#86efac" font-size="9.5" font-weight="600">AI ENGINE</text>
+<text x="1292" y="340" fill="#4ade80" font-size="8" font-weight="600">VALID</text>
+
+<!-- Inter-layer arrow L2 → L3 -->
+<line x1="1603" y1="372" x2="1603" y2="395" stroke="#a78bfa" stroke-width="1.5"/>
+<line x1="1603" y1="395" x2="860" y2="395" stroke="#a78bfa" stroke-width="1.5"/>
+<line x1="860" y1="395" x2="860" y2="528" stroke="#a78bfa" stroke-width="2" marker-end="url(#arr-purple)"/>
+<text x="865" y="478" fill="#a78bfa" font-size="9" letter-spacing="1">TO AI ENGINE</text>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- LAYER 3 — AI PROCESSING ENGINE (y=535, h=385) -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<rect x="5" y="535" width="1710" height="385" rx="6" fill="url(#grad-l3)" stroke="#dc2626" stroke-width="1.5" opacity="0.95"/>
+<rect x="5" y="535" width="185" height="385" rx="6" fill="#2a0505" stroke="#dc2626" stroke-width="1.5"/>
+<text x="97" y="685" text-anchor="middle" fill="#f87171" font-size="11" font-weight="600" letter-spacing="1">LAYER 3</text>
+<text x="97" y="700" text-anchor="middle" fill="#fca5a5" font-size="9.5">AI PROCESSING</text>
+<text x="97" y="713" text-anchor="middle" fill="#fca5a5" font-size="9.5">ENGINE</text>
+
+<!-- NLP Classification Module (group) -->
+<rect x="205" y="548" width="240" height="155" rx="4" fill="#1a0303" stroke="#dc2626" stroke-width="1.5"/>
+<text x="325" y="563" text-anchor="middle" fill="#f87171" font-size="9" font-weight="600" letter-spacing="1">NLP CLASSIFICATION MODULE</text>
+<!-- Sub-boxes inside NLP -->
+<rect x="215" y="568" width="215" height="34" rx="3" fill="#2a0808" stroke="#dc2626" stroke-width="1"/>
+<text x="322" y="582" text-anchor="middle" fill="#fca5a5" font-size="8.5">INCIDENT TYPE DETECTION</text>
+<text x="322" y="593" text-anchor="middle" fill="#fca5a5" font-size="7.5">▸ Emergency Class Mapping</text>
+<rect x="215" y="607" width="215" height="34" rx="3" fill="#2a0808" stroke="#dc2626" stroke-width="1"/>
+<text x="322" y="621" text-anchor="middle" fill="#fca5a5" font-size="8.5">KEYWORD EXTRACTION</text>
+<text x="322" y="632" text-anchor="middle" fill="#fca5a5" font-size="7.5">▸ Weight Assignment</text>
+<rect x="215" y="646" width="215" height="48" rx="3" fill="#2a0808" stroke="#dc2626" stroke-width="1"/>
+<text x="322" y="660" text-anchor="middle" fill="#fca5a5" font-size="8.5">CONTEXT PARSING</text>
+<text x="322" y="671" text-anchor="middle" fill="#fca5a5" font-size="7.5">▸ Semantic Analysis</text>
+<text x="322" y="682" text-anchor="middle" fill="#fca5a5" font-size="7.5">▸ Entity Recognition</text>
+<line x1="445" y1="625" x2="488" y2="625" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr-red)"/>
+
+<!-- Sentiment & Urgency -->
+<rect x="490" y="548" width="175" height="52" rx="4" fill="#1a0303" stroke="#dc2626" stroke-width="1.5"/>
+<text x="577" y="567" text-anchor="middle" fill="#fca5a5" font-size="9" font-weight="600">SENTIMENT &amp;</text>
+<text x="577" y="579" text-anchor="middle" fill="#fca5a5" font-size="9" font-weight="600">URGENCY DETECTION</text>
+<text x="577" y="591" text-anchor="middle" fill="#f87171" font-size="8">NLP Model v3.1</text>
+<line x1="665" y1="574" x2="703" y2="574" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr-red)"/>
+
+<!-- Severity Score Formula -->
+<rect x="706" y="540" width="225" height="72" rx="4" fill="#0d0202" stroke="#f87171" stroke-width="2"/>
+<text x="818" y="555" text-anchor="middle" fill="#fbbf24" font-size="8.5" font-weight="600" letter-spacing="1">SEVERITY SCORE FORMULA</text>
+<rect x="716" y="560" width="205" height="42" rx="3" fill="#1a0808" stroke="#f87171" stroke-width="1" stroke-dasharray="2,2"/>
+<text x="818" y="575" text-anchor="middle" fill="#fde68a" font-size="8">Severity =</text>
+<text x="818" y="587" text-anchor="middle" fill="#fde68a" font-size="8">Keyword Wt + Context Int + Senti Pol</text>
+<text x="818" y="598" text-anchor="middle" fill="#86efac" font-size="7">∑(wᵢ·kᵢ) + C(intensity) + P(polarity)</text>
+
+<!-- Credibility Assessment -->
+<rect x="706" y="624" width="225" height="90" rx="4" fill="#1a0303" stroke="#dc2626" stroke-width="1.5"/>
+<text x="818" y="639" text-anchor="middle" fill="#f87171" font-size="9" font-weight="600">CREDIBILITY ASSESSMENT</text>
+<rect x="716" y="645" width="100" height="32" rx="3" fill="#2a0808" stroke="#dc2626" stroke-width="1"/>
+<text x="766" y="657" text-anchor="middle" fill="#fca5a5" font-size="8">USER</text>
+<text x="766" y="669" text-anchor="middle" fill="#fca5a5" font-size="8">REPUTATION</text>
+<rect x="820" y="645" width="100" height="32" rx="3" fill="#2a0808" stroke="#dc2626" stroke-width="1"/>
+<text x="870" y="657" text-anchor="middle" fill="#fca5a5" font-size="8">HISTORY</text>
+<text x="870" y="669" text-anchor="middle" fill="#fca5a5" font-size="8">CHECK</text>
+
+<!-- Confidence Score -->
+<rect x="706" y="724" width="225" height="46" rx="4" fill="#1a2a08" stroke="#4ade80" stroke-width="2"/>
+<text x="818" y="743" text-anchor="middle" fill="#86efac" font-size="9.5" font-weight="600">GENERATE CONFIDENCE</text>
+<text x="818" y="757" text-anchor="middle" fill="#86efac" font-size="9.5" font-weight="600">SCORE  [0.0 – 1.0]</text>
+
+<!-- Anomaly Detection -->
+<rect x="955" y="540" width="250" height="230" rx="4" fill="#1a0303" stroke="#f97316" stroke-width="1.5"/>
+<text x="1080" y="558" text-anchor="middle" fill="#fb923c" font-size="9.5" font-weight="600">ANOMALY DETECTION</text>
+<rect x="966" y="564" width="228" height="38" rx="3" fill="#2a0c00" stroke="#f97316" stroke-width="1"/>
+<text x="1080" y="578" text-anchor="middle" fill="#fdba74" font-size="8.5">BURST DETECTION</text>
+<text x="1080" y="590" text-anchor="middle" fill="#fdba74" font-size="8">Temporal spike analysis</text>
+<rect x="966" y="608" width="228" height="38" rx="3" fill="#2a0c00" stroke="#f97316" stroke-width="1"/>
+<text x="1080" y="622" text-anchor="middle" fill="#fdba74" font-size="8.5">BOT PATTERN RECOGNITION</text>
+<text x="1080" y="634" text-anchor="middle" fill="#fdba74" font-size="8">ML fingerprint classifier</text>
+<rect x="966" y="652" width="228" height="38" rx="3" fill="#2a0c00" stroke="#f97316" stroke-width="1"/>
+<text x="1080" y="666" text-anchor="middle" fill="#fdba74" font-size="8.5">GEOGRAPHIC OUTLIERS</text>
+<text x="1080" y="678" text-anchor="middle" fill="#fdba74" font-size="8">Spatial anomaly score</text>
+<rect x="966" y="696" width="228" height="35" rx="3" fill="#2a1500" stroke="#f97316" stroke-width="1"/>
+<text x="1080" y="710" text-anchor="middle" fill="#fbbf24" font-size="8.5" font-weight="600">FLAGGED / CLEAN</text>
+<text x="1080" y="721" text-anchor="middle" fill="#fbbf24" font-size="8">Output classification</text>
+
+<!-- Arrows connecting AI sub-modules -->
+<line x1="490" y1="625" x2="706" y2="625" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr-red)"/>
+<line x1="931" y1="625" x2="955" y2="625" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr-red)"/>
+<line x1="818" y1="612" x2="818" y2="624" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr-red)"/>
+<line x1="818" y1="714" x2="818" y2="724" stroke="#4ade80" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+
+<!-- Arrow from AI Layer L3 → L4 -->
+<line x1="860" y1="770" x2="860" y2="915" stroke="#f87171" stroke-width="2" marker-end="url(#arr-red)"/>
+<text x="868" y="855" fill="#f87171" font-size="9" letter-spacing="1">PROCESSED</text>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- LAYER 4 — GEOSPATIAL PROCESSING (y=925, h=210) -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<rect x="5" y="925" width="1710" height="210" rx="6" fill="url(#grad-l4)" stroke="#059669" stroke-width="1.5"/>
+<rect x="5" y="925" width="185" height="210" rx="6" fill="#041a10" stroke="#059669" stroke-width="1.5"/>
+<text x="97" y="1005" text-anchor="middle" fill="#34d399" font-size="11" font-weight="600" letter-spacing="1">LAYER 4</text>
+<text x="97" y="1020" text-anchor="middle" fill="#6ee7b7" font-size="9.5">GEOSPATIAL</text>
+<text x="97" y="1033" text-anchor="middle" fill="#6ee7b7" font-size="9.5">PROCESSING</text>
+<text x="97" y="1046" text-anchor="middle" fill="#6ee7b7" font-size="9.5">ENGINE</text>
+
+<!-- Geo Boxes -->
+<rect x="205" y="950" width="185" height="52" rx="4" fill="#071a10" stroke="#059669" stroke-width="1.5"/>
+<text x="297" y="970" text-anchor="middle" fill="#6ee7b7" font-size="9" font-weight="600">LAT / LON</text>
+<text x="297" y="982" text-anchor="middle" fill="#6ee7b7" font-size="9" font-weight="600">CONFIRMATION</text>
+<text x="297" y="993" text-anchor="middle" fill="#34d399" font-size="7.5">WGS84 Coordinate Validation</text>
+<line x1="390" y1="976" x2="425" y2="976" stroke="#059669" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+
+<rect x="428" y="950" width="185" height="52" rx="4" fill="#071a10" stroke="#059669" stroke-width="1.5"/>
+<text x="520" y="970" text-anchor="middle" fill="#6ee7b7" font-size="9" font-weight="600">GEOSPATIAL</text>
+<text x="520" y="982" text-anchor="middle" fill="#6ee7b7" font-size="9" font-weight="600">INDEXING</text>
+<text x="520" y="993" text-anchor="middle" fill="#34d399" font-size="7.5">QuadTree / H3 Hex Grid</text>
+<line x1="613" y1="976" x2="648" y2="976" stroke="#059669" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+
+<rect x="651" y="950" width="205" height="52" rx="4" fill="#071a10" stroke="#059669" stroke-width="1.5"/>
+<text x="753" y="968" text-anchor="middle" fill="#6ee7b7" font-size="9" font-weight="600">HAVERSINE DISTANCE</text>
+<text x="753" y="980" text-anchor="middle" fill="#6ee7b7" font-size="9" font-weight="600">CALCULATION</text>
+<text x="753" y="992" text-anchor="middle" fill="#34d399" font-size="7.5">d = 2r·arcsin(√(sin²(Δφ/2)+…))</text>
+<line x1="856" y1="976" x2="891" y2="976" stroke="#059669" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+
+<rect x="894" y="950" width="185" height="52" rx="4" fill="#071a10" stroke="#059669" stroke-width="1.5"/>
+<text x="986" y="970" text-anchor="middle" fill="#6ee7b7" font-size="9" font-weight="600">10 KM RADIUS</text>
+<text x="986" y="982" text-anchor="middle" fill="#6ee7b7" font-size="9" font-weight="600">FILTERING</text>
+<text x="986" y="993" text-anchor="middle" fill="#34d399" font-size="7.5">Proximity zone boundary</text>
+<line x1="1079" y1="976" x2="1114" y2="976" stroke="#059669" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+
+<rect x="1117" y="950" width="215" height="52" rx="4" fill="#0a2a18" stroke="#34d399" stroke-width="2"/>
+<text x="1224" y="968" text-anchor="middle" fill="#a7f3d0" font-size="9" font-weight="600">INITIAL LOCAL BROADCAST</text>
+<text x="1224" y="980" text-anchor="middle" fill="#a7f3d0" font-size="9" font-weight="600">PREPARATION</text>
+<text x="1224" y="992" text-anchor="middle" fill="#34d399" font-size="7.5">Subscriber list compilation</text>
+
+<!-- Arrow L4 → L5 -->
+<line x1="1224" y1="1002" x2="1224" y2="1050" stroke="#34d399" stroke-width="1.5"/>
+<line x1="1224" y1="1050" x2="860" y2="1050" stroke="#34d399" stroke-width="1.5"/>
+<line x1="860" y1="1050" x2="860" y2="1142" stroke="#34d399" stroke-width="2" marker-end="url(#arr-teal)"/>
+<text x="868" y="1102" fill="#34d399" font-size="9" letter-spacing="1">GEO-TAGGED</text>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- LAYER 5 — PRIORITY & ESCALATION ENGINE (y=1150, h=360) -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<rect x="5" y="1150" width="1710" height="360" rx="6" fill="url(#grad-l5)" stroke="#d97706" stroke-width="1.5"/>
+<rect x="5" y="1150" width="185" height="360" rx="6" fill="#200e00" stroke="#d97706" stroke-width="1.5"/>
+<text x="97" y="1285" text-anchor="middle" fill="#fb923c" font-size="11" font-weight="600" letter-spacing="1">LAYER 5</text>
+<text x="97" y="1300" text-anchor="middle" fill="#fdba74" font-size="9.5">PRIORITY &amp;</text>
+<text x="97" y="1313" text-anchor="middle" fill="#fdba74" font-size="9.5">ESCALATION</text>
+<text x="97" y="1326" text-anchor="middle" fill="#fdba74" font-size="9.5">ENGINE</text>
+
+<!-- Priority Score Formula Box -->
+<rect x="205" y="1165" width="265" height="85" rx="4" fill="#0d0600" stroke="#f59e0b" stroke-width="2"/>
+<text x="337" y="1181" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="600" letter-spacing="1">INITIAL PRIORITY SCORE</text>
+<rect x="215" y="1187" width="245" height="54" rx="3" fill="#1a0c00" stroke="#f59e0b" stroke-width="1" stroke-dasharray="2,2"/>
+<text x="337" y="1203" text-anchor="middle" fill="#fde68a" font-size="8.5">Priority = (AI Severity × Wt)</text>
+<text x="337" y="1215" text-anchor="middle" fill="#fde68a" font-size="8">+ Confidence Score</text>
+<text x="337" y="1227" text-anchor="middle" fill="#fde68a" font-size="8">+ Recency Factor + Proximity Wt</text>
+<text x="337" y="1239" text-anchor="middle" fill="#86efac" font-size="7">P = (S·α) + (C·β) + (T·γ) + (D·δ)</text>
+
+<!-- Publish to Local Feed -->
+<rect x="205" y="1262" width="265" height="48" rx="4" fill="#1a0c00" stroke="#d97706" stroke-width="1.5"/>
+<text x="337" y="1282" text-anchor="middle" fill="#fdba74" font-size="9.5" font-weight="600">PUBLISH TO LOCAL FEED</text>
+<text x="337" y="1295" text-anchor="middle" fill="#fb923c" font-size="8">10 KM radius broadcast queue</text>
+
+<!-- Community Validation Loop Box -->
+<rect x="490" y="1165" width="260" height="165" rx="4" fill="#1a0c00" stroke="#d97706" stroke-width="1.5"/>
+<text x="620" y="1182" text-anchor="middle" fill="#fb923c" font-size="9.5" font-weight="600">COMMUNITY VALIDATION LOOP</text>
+<rect x="500" y="1188" width="240" height="35" rx="3" fill="#200e00" stroke="#d97706" stroke-width="1"/>
+<text x="620" y="1202" text-anchor="middle" fill="#fdba74" font-size="8.5">UPVOTES / DOWNVOTES</text>
+<text x="620" y="1213" text-anchor="middle" fill="#fdba74" font-size="8">Community trust weighting</text>
+<rect x="500" y="1228" width="240" height="35" rx="3" fill="#200e00" stroke="#d97706" stroke-width="1"/>
+<text x="620" y="1242" text-anchor="middle" fill="#fdba74" font-size="8.5">ENGAGEMENT DENSITY</text>
+<text x="620" y="1253" text-anchor="middle" fill="#fdba74" font-size="8">Views × interactions per hour</text>
+<rect x="500" y="1268" width="240" height="35" rx="3" fill="#200e00" stroke="#d97706" stroke-width="1"/>
+<text x="620" y="1282" text-anchor="middle" fill="#fdba74" font-size="8.5">TIME SENSITIVITY</text>
+<text x="620" y="1293" text-anchor="middle" fill="#fdba74" font-size="8">Exponential decay function</text>
+
+<!-- Dynamic Recalculation -->
+<rect x="490" y="1340" width="260" height="48" rx="4" fill="#200e00" stroke="#f59e0b" stroke-width="2"/>
+<text x="620" y="1360" text-anchor="middle" fill="#fbbf24" font-size="9.5" font-weight="600">DYNAMIC RECALCULATION</text>
+<text x="620" y="1373" text-anchor="middle" fill="#fde68a" font-size="8">Real-time priority score update</text>
+
+<!-- Loop arrow: Community Validation → Recalculation → Priority -->
+<path d="M 620,1330 L 620,1340" stroke="#f59e0b" stroke-width="1.5" fill="none" marker-end="url(#arr-orange)"/>
+<path d="M 490,1364 L 415,1364 L 415,1263 L 470,1263" stroke="#f59e0b" stroke-width="1.5" fill="none" stroke-dasharray="4,3" marker-end="url(#arr-orange)"/>
+<text x="395" y="1320" fill="#f59e0b" font-size="8" transform="rotate(-90,395,1320)">RECALCULATE</text>
+
+<!-- Decision Diamonds for Thresholds -->
+<!-- Diamond 1 -->
+<polygon points="870,1250 935,1280 870,1310 805,1280" fill="#1a0a00" stroke="#fb923c" stroke-width="2"/>
+<text x="870" y="1277" text-anchor="middle" fill="#fde68a" font-size="8.5" font-weight="600">SCORE</text>
+<text x="870" y="1288" text-anchor="middle" fill="#fde68a" font-size="8">&gt; T1?</text>
+
+<!-- Diamond 2 -->
+<polygon points="870,1360 935,1390 870,1420 805,1390" fill="#1a0a00" stroke="#ef4444" stroke-width="2"/>
+<text x="870" y="1387" text-anchor="middle" fill="#fde68a" font-size="8.5" font-weight="600">SCORE</text>
+<text x="870" y="1398" text-anchor="middle" fill="#fde68a" font-size="8">&gt; T2?</text>
+
+<!-- Arrow from recalculation to diamond 1 -->
+<line x1="750" y1="1364" x2="805" y2="1280" stroke="#fb923c" stroke-width="1.5" marker-end="url(#arr-orange)"/>
+
+<!-- Expand 20km -->
+<rect x="940" y="1255" width="195" height="48" rx="4" fill="#1a0c00" stroke="#fb923c" stroke-width="1.5"/>
+<text x="1037" y="1273" text-anchor="middle" fill="#fdba74" font-size="9" font-weight="600">EXPAND TO 20 KM</text>
+<text x="1037" y="1285" text-anchor="middle" fill="#fdba74" font-size="9">RADIUS ALERT</text>
+<text x="1037" y="1297" text-anchor="middle" fill="#fb923c" font-size="7.5">Threshold 1 exceeded</text>
+<line x1="935" y1="1280" x2="940" y2="1280" stroke="#fb923c" stroke-width="1.5" marker-end="url(#arr-orange)"/>
+<text x="938" y="1274" fill="#fde68a" font-size="8" font-weight="600">YES</text>
+
+<!-- City-wide escalation -->
+<rect x="940" y="1365" width="195" height="48" rx="4" fill="#2a0505" stroke="#ef4444" stroke-width="1.5"/>
+<text x="1037" y="1383" text-anchor="middle" fill="#fca5a5" font-size="9" font-weight="600">CITY-WIDE</text>
+<text x="1037" y="1395" text-anchor="middle" fill="#fca5a5" font-size="9">ESCALATION</text>
+<text x="1037" y="1407" text-anchor="middle" fill="#ef4444" font-size="7.5">Threshold 2 — Emergency tier</text>
+<line x1="935" y1="1390" x2="940" y2="1390" stroke="#ef4444" stroke-width="1.5" marker-end="url(#arr-red)"/>
+<text x="938" y="1384" fill="#fde68a" font-size="8" font-weight="600">YES</text>
+
+<!-- Arrow diamond1 to diamond2 -->
+<line x1="870" y1="1310" x2="870" y2="1360" stroke="#d97706" stroke-width="1.5" marker-end="url(#arr-orange)"/>
+<text x="877" y="1342" fill="#fde68a" font-size="8" font-weight="600">NO</text>
+
+<!-- Arrow from T1 escalation to notification layer -->
+<line x1="1135" y1="1279" x2="1350" y2="1279" stroke="#fb923c" stroke-width="1.5"/>
+<line x1="1350" y1="1279" x2="1350" y2="1389" stroke="#fb923c" stroke-width="1.5"/>
+<line x1="1350" y1="1389" x2="1135" y2="1389" stroke="#fb923c" stroke-width="1.5" marker-end="url(#arr-orange)"/>
+
+<!-- Arrow L5 → L6 -->
+<line x1="860" y1="1420" x2="860" y2="1500" stroke="#fb923c" stroke-width="2" marker-end="url(#arr-orange)"/>
+<line x1="1037" y1="1413" x2="1037" y2="1500" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#arr-red)"/>
+<text x="868" y="1473" fill="#fb923c" font-size="9" letter-spacing="1">ESCALATE</text>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- LAYER 6 — NOTIFICATION & ALERT SYSTEM (y=1510, h=210) -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<rect x="5" y="1510" width="1710" height="210" rx="6" fill="url(#grad-l6)" stroke="#0284c7" stroke-width="1.5"/>
+<rect x="5" y="1510" width="185" height="210" rx="6" fill="#040d1e" stroke="#0284c7" stroke-width="1.5"/>
+<text x="97" y="1590" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="600" letter-spacing="1">LAYER 6</text>
+<text x="97" y="1605" text-anchor="middle" fill="#7dd3fc" font-size="9.5">NOTIFICATION</text>
+<text x="97" y="1618" text-anchor="middle" fill="#7dd3fc" font-size="9.5">&amp; ALERT</text>
+<text x="97" y="1631" text-anchor="middle" fill="#7dd3fc" font-size="9.5">SYSTEM</text>
+
+<!-- Notification Dispatch Service (group) -->
+<rect x="205" y="1530" width="450" height="155" rx="4" fill="#040d1e" stroke="#0284c7" stroke-width="1.5"/>
+<text x="430" y="1547" text-anchor="middle" fill="#38bdf8" font-size="9.5" font-weight="600">NOTIFICATION DISPATCH SERVICE</text>
+<rect x="215" y="1553" width="130" height="55" rx="3" fill="#061525" stroke="#0284c7" stroke-width="1"/>
+<text x="280" y="1570" text-anchor="middle" fill="#7dd3fc" font-size="8.5">PUSH</text>
+<text x="280" y="1582" text-anchor="middle" fill="#7dd3fc" font-size="8.5">NOTIFICATIONS</text>
+<text x="280" y="1596" text-anchor="middle" fill="#38bdf8" font-size="7.5">FCM / APNs</text>
+<rect x="355" y="1553" width="130" height="55" rx="3" fill="#061525" stroke="#0284c7" stroke-width="1"/>
+<text x="420" y="1570" text-anchor="middle" fill="#7dd3fc" font-size="8.5">IN-APP</text>
+<text x="420" y="1582" text-anchor="middle" fill="#7dd3fc" font-size="8.5">ALERTS</text>
+<text x="420" y="1596" text-anchor="middle" fill="#38bdf8" font-size="7.5">Real-time socket</text>
+<rect x="495" y="1553" width="150" height="55" rx="3" fill="#0a1522" stroke="#f87171" stroke-width="1.5"/>
+<text x="570" y="1570" text-anchor="middle" fill="#fca5a5" font-size="8.5">🚨 EMERGENCY</text>
+<text x="570" y="1582" text-anchor="middle" fill="#fca5a5" font-size="8.5">SIREN UI</text>
+<text x="570" y="1596" text-anchor="middle" fill="#f87171" font-size="7.5">High priority override</text>
+<line x1="655" y1="1607" x2="698" y2="1607" stroke="#0284c7" stroke-width="1.5" marker-end="url(#arr-sky)"/>
+
+<!-- Device Token Filtering -->
+<rect x="700" y="1535" width="195" height="52" rx="4" fill="#040d1e" stroke="#0284c7" stroke-width="1.5"/>
+<text x="797" y="1555" text-anchor="middle" fill="#7dd3fc" font-size="9" font-weight="600">DEVICE TOKEN</text>
+<text x="797" y="1567" text-anchor="middle" fill="#7dd3fc" font-size="9" font-weight="600">FILTERING</text>
+<text x="797" y="1579" text-anchor="middle" fill="#38bdf8" font-size="7.5">Active device registry check</text>
+<line x1="895" y1="1561" x2="930" y2="1561" stroke="#0284c7" stroke-width="1.5" marker-end="url(#arr-sky)"/>
+
+<!-- Escalation-Based Alert Intensity -->
+<rect x="933" y="1535" width="240" height="52" rx="4" fill="#061525" stroke="#38bdf8" stroke-width="2"/>
+<text x="1053" y="1555" text-anchor="middle" fill="#bae6fd" font-size="9.5" font-weight="600">ESCALATION-BASED</text>
+<text x="1053" y="1567" text-anchor="middle" fill="#bae6fd" font-size="9.5" font-weight="600">ALERT INTENSITY</text>
+<text x="1053" y="1579" text-anchor="middle" fill="#38bdf8" font-size="7.5">L1→Local | L2→Regional | L3→Emergency</text>
+
+<!-- Arrow L6 → L7 -->
+<line x1="860" y1="1700" x2="860" y2="1750" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-sky)"/>
+<text x="868" y="1733" fill="#38bdf8" font-size="9" letter-spacing="1">DISPATCH</text>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- LAYER 7 — CIVIC LIFECYCLE MANAGEMENT (y=1760, h=250) -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<rect x="5" y="1760" width="1710" height="250" rx="6" fill="url(#grad-l7)" stroke="#16a34a" stroke-width="1.5"/>
+<rect x="5" y="1760" width="185" height="250" rx="6" fill="#041008" stroke="#16a34a" stroke-width="1.5"/>
+<text x="97" y="1850" text-anchor="middle" fill="#4ade80" font-size="11" font-weight="600" letter-spacing="1">LAYER 7</text>
+<text x="97" y="1865" text-anchor="middle" fill="#86efac" font-size="9.5">CIVIC</text>
+<text x="97" y="1878" text-anchor="middle" fill="#86efac" font-size="9.5">LIFECYCLE</text>
+<text x="97" y="1891" text-anchor="middle" fill="#86efac" font-size="9.5">MANAGEMENT</text>
+
+<!-- Status boxes: OPEN → IN PROGRESS → RESOLVED → ARCHIVE -->
+<rect x="205" y="1790" width="160" height="52" rx="4" fill="#071a0d" stroke="#16a34a" stroke-width="1.5"/>
+<rect x="205" y="1790" width="160" height="18" rx="4" fill="#164a22"/>
+<text x="285" y="1803" text-anchor="middle" fill="#4ade80" font-size="9" font-weight="600">STATUS: OPEN</text>
+<text x="285" y="1820" text-anchor="middle" fill="#86efac" font-size="8.5">New incident registered</text>
+<text x="285" y="1832" text-anchor="middle" fill="#86efac" font-size="8">Timestamp logged</text>
+<line x1="365" y1="1816" x2="403" y2="1816" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arr-green)"/>
+
+<rect x="406" y="1790" width="185" height="52" rx="4" fill="#071a0d" stroke="#16a34a" stroke-width="1.5"/>
+<text x="498" y="1811" text-anchor="middle" fill="#86efac" font-size="9" font-weight="600">ADMIN / COMMUNITY</text>
+<text x="498" y="1823" text-anchor="middle" fill="#86efac" font-size="9" font-weight="600">UPDATES</text>
+<text x="498" y="1835" text-anchor="middle" fill="#4ade80" font-size="8">Comments | Evidence</text>
+<line x1="591" y1="1816" x2="629" y2="1816" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arr-green)"/>
+
+<rect x="632" y="1790" width="185" height="52" rx="4" fill="#071a0d" stroke="#22c55e" stroke-width="1.5"/>
+<rect x="632" y="1790" width="185" height="18" rx="4" fill="#1a4a10"/>
+<text x="724" y="1803" text-anchor="middle" fill="#4ade80" font-size="9" font-weight="600">STATUS: IN PROGRESS</text>
+<text x="724" y="1820" text-anchor="middle" fill="#86efac" font-size="8.5">Authority assigned</text>
+<text x="724" y="1832" text-anchor="middle" fill="#86efac" font-size="8">ETA committed</text>
+<line x1="817" y1="1816" x2="855" y2="1816" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arr-green)"/>
+
+<rect x="858" y="1790" width="185" height="52" rx="4" fill="#071a0d" stroke="#16a34a" stroke-width="1.5"/>
+<text x="950" y="1808" text-anchor="middle" fill="#86efac" font-size="9" font-weight="600">RESOLUTION</text>
+<text x="950" y="1820" text-anchor="middle" fill="#86efac" font-size="9" font-weight="600">SUBMISSION</text>
+<text x="950" y="1832" text-anchor="middle" fill="#4ade80" font-size="8">Media proof + report</text>
+<line x1="1043" y1="1816" x2="1081" y2="1816" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arr-green)"/>
+
+<!-- Confirmation -->
+<rect x="1084" y="1790" width="160" height="52" rx="4" fill="#071a0d" stroke="#16a34a" stroke-width="1.5"/>
+<text x="1164" y="1808" text-anchor="middle" fill="#86efac" font-size="9" font-weight="600">MULTI-PARTY</text>
+<text x="1164" y="1820" text-anchor="middle" fill="#86efac" font-size="9" font-weight="600">CONFIRMATION</text>
+<text x="1164" y="1832" text-anchor="middle" fill="#4ade80" font-size="8">Threshold vote</text>
+<line x1="1244" y1="1816" x2="1282" y2="1816" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arr-green)"/>
+
+<rect x="1285" y="1790" width="160" height="52" rx="4" fill="#0a2a0d" stroke="#4ade80" stroke-width="2"/>
+<rect x="1285" y="1790" width="160" height="18" rx="4" fill="#225522"/>
+<text x="1365" y="1803" text-anchor="middle" fill="#a7f3d0" font-size="9" font-weight="600">STATUS: RESOLVED</text>
+<text x="1365" y="1820" text-anchor="middle" fill="#86efac" font-size="8.5">Closed timestamp</text>
+<text x="1365" y="1832" text-anchor="middle" fill="#86efac" font-size="8">Score computed</text>
+<line x1="1445" y1="1816" x2="1483" y2="1816" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arr-green)"/>
+
+<rect x="1486" y="1790" width="160" height="52" rx="4" fill="#071a0d" stroke="#16a34a" stroke-width="1.5"/>
+<text x="1566" y="1808" text-anchor="middle" fill="#86efac" font-size="9" font-weight="600">ARCHIVE</text>
+<text x="1566" y="1820" text-anchor="middle" fill="#86efac" font-size="9" font-weight="600">INCIDENT</text>
+<text x="1566" y="1832" text-anchor="middle" fill="#4ade80" font-size="8">Cold storage + audit log</text>
+
+<!-- Arrow L7 → L8 -->
+<line x1="860" y1="1990" x2="860" y2="2038" stroke="#4ade80" stroke-width="2" marker-end="url(#arr-green)"/>
+<text x="868" y="2022" fill="#4ade80" font-size="9" letter-spacing="1">LIFECYCLE DATA</text>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- LAYER 8 — ANALYTICS & SMART CITY INTELLIGENCE (y=2048, h=210) -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<rect x="5" y="2048" width="1710" height="210" rx="6" fill="url(#grad-l8)" stroke="#9333ea" stroke-width="1.5"/>
+<rect x="5" y="2048" width="185" height="210" rx="6" fill="#12051a" stroke="#9333ea" stroke-width="1.5"/>
+<text x="97" y="2130" text-anchor="middle" fill="#c084fc" font-size="11" font-weight="600" letter-spacing="1">LAYER 8</text>
+<text x="97" y="2145" text-anchor="middle" fill="#d8b4fe" font-size="9.5">ANALYTICS &amp;</text>
+<text x="97" y="2158" text-anchor="middle" fill="#d8b4fe" font-size="9.5">SMART CITY</text>
+<text x="97" y="2171" text-anchor="middle" fill="#d8b4fe" font-size="9.5">INTELLIGENCE</text>
+
+<!-- Analytics Boxes -->
+<rect x="205" y="2073" width="185" height="55" rx="4" fill="#130a20" stroke="#9333ea" stroke-width="1.5"/>
+<text x="297" y="2093" text-anchor="middle" fill="#d8b4fe" font-size="9" font-weight="600">LOG METADATA</text>
+<text x="297" y="2106" text-anchor="middle" fill="#c084fc" font-size="8">Incident + user metrics</text>
+<text x="297" y="2118" text-anchor="middle" fill="#9333ea" font-size="7.5">Apache Kafka pipeline</text>
+<line x1="390" y1="2100" x2="425" y2="2100" stroke="#9333ea" stroke-width="1.5" marker-end="url(#arr-violet)"/>
+
+<rect x="428" y="2073" width="195" height="55" rx="4" fill="#130a20" stroke="#9333ea" stroke-width="1.5"/>
+<text x="525" y="2093" text-anchor="middle" fill="#d8b4fe" font-size="9" font-weight="600">ESCALATION FREQUENCY</text>
+<text x="525" y="2106" text-anchor="middle" fill="#d8b4fe" font-size="9" font-weight="600">TRACKING</text>
+<text x="525" y="2118" text-anchor="middle" fill="#9333ea" font-size="7.5">Time-series aggregation</text>
+<line x1="623" y1="2100" x2="658" y2="2100" stroke="#9333ea" stroke-width="1.5" marker-end="url(#arr-violet)"/>
+
+<rect x="661" y="2073" width="195" height="55" rx="4" fill="#130a20" stroke="#9333ea" stroke-width="1.5"/>
+<text x="758" y="2093" text-anchor="middle" fill="#d8b4fe" font-size="9" font-weight="600">RESPONSE TIME</text>
+<text x="758" y="2106" text-anchor="middle" fill="#d8b4fe" font-size="9" font-weight="600">ANALYSIS</text>
+<text x="758" y="2118" text-anchor="middle" fill="#9333ea" font-size="7.5">SLA performance metrics</text>
+<line x1="856" y1="2100" x2="891" y2="2100" stroke="#9333ea" stroke-width="1.5" marker-end="url(#arr-violet)"/>
+
+<rect x="894" y="2073" width="195" height="55" rx="4" fill="#130a20" stroke="#9333ea" stroke-width="1.5"/>
+<text x="991" y="2093" text-anchor="middle" fill="#d8b4fe" font-size="9" font-weight="600">HIGH-RISK ZONE</text>
+<text x="991" y="2106" text-anchor="middle" fill="#d8b4fe" font-size="9" font-weight="600">DETECTION</text>
+<text x="991" y="2118" text-anchor="middle" fill="#9333ea" font-size="7.5">Cluster density mapping</text>
+<line x1="1089" y1="2100" x2="1124" y2="2100" stroke="#9333ea" stroke-width="1.5" marker-end="url(#arr-violet)"/>
+
+<rect x="1127" y="2073" width="225" height="55" rx="4" fill="#180a28" stroke="#a855f7" stroke-width="2"/>
+<text x="1239" y="2093" text-anchor="middle" fill="#e9d5ff" font-size="9.5" font-weight="600">PREDICTIVE RISK</text>
+<text x="1239" y="2105" text-anchor="middle" fill="#e9d5ff" font-size="9.5" font-weight="600">MODEL INPUT</text>
+<text x="1239" y="2117" text-anchor="middle" fill="#a855f7" font-size="7.5">Feature vectors → ML pipeline</text>
+<text x="1239" y="2129" text-anchor="middle" fill="#a855f7" font-size="7.5">Risk score forecast 24h / 7d</text>
+
+<!-- Arrow L8 → L9 -->
+<line x1="860" y1="2248" x2="860" y2="2298" stroke="#c084fc" stroke-width="2" marker-end="url(#arr-violet)"/>
+<text x="868" y="2280" fill="#c084fc" font-size="9" letter-spacing="1">TRAINING DATA</text>
+
+<!-- Feedback arrow from Analytics to AI Layer -->
+<path d="M 1239,2073 L 1239,2015 L 1650,2015 L 1650,780 L 1200,780" stroke="#f472b6" stroke-width="1.5" fill="none" stroke-dasharray="5,3" marker-end="url(#arr-feedback)"/>
+<text x="1655" y="1430" fill="#f472b6" font-size="8.5" transform="rotate(90,1655,1430)" text-anchor="middle">FEEDBACK LOOP → AI MODEL RETRAINING</text>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- LAYER 9 — AI MODEL LIFECYCLE (y=2308, h=280) -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<rect x="5" y="2308" width="1710" height="280" rx="6" fill="url(#grad-l9)" stroke="#4f46e5" stroke-width="1.5"/>
+<rect x="5" y="2308" width="185" height="280" rx="6" fill="#050818" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="97" y="2415" text-anchor="middle" fill="#818cf8" font-size="11" font-weight="600" letter-spacing="1">LAYER 9</text>
+<text x="97" y="2430" text-anchor="middle" fill="#a5b4fc" font-size="9.5">AI MODEL</text>
+<text x="97" y="2443" text-anchor="middle" fill="#a5b4fc" font-size="9.5">LIFECYCLE</text>
+
+<!-- L9 boxes in 2 rows -->
+<!-- Row 1: Data Collection, Preprocessing, Feature Engineering, Model Training -->
+<rect x="205" y="2330" width="165" height="55" rx="4" fill="#080d25" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="287" y="2350" text-anchor="middle" fill="#a5b4fc" font-size="9" font-weight="600">DATA</text>
+<text x="287" y="2362" text-anchor="middle" fill="#a5b4fc" font-size="9" font-weight="600">COLLECTION</text>
+<text x="287" y="2374" text-anchor="middle" fill="#818cf8" font-size="7.5">Incident corpus + labels</text>
+<line x1="370" y1="2357" x2="408" y2="2357" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#arr-indigo)"/>
+
+<rect x="411" y="2330" width="165" height="55" rx="4" fill="#080d25" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="493" y="2350" text-anchor="middle" fill="#a5b4fc" font-size="9" font-weight="600">PRE-</text>
+<text x="493" y="2362" text-anchor="middle" fill="#a5b4fc" font-size="9" font-weight="600">PROCESSING</text>
+<text x="493" y="2374" text-anchor="middle" fill="#818cf8" font-size="7.5">Clean + normalize + augment</text>
+<line x1="576" y1="2357" x2="614" y2="2357" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#arr-indigo)"/>
+
+<rect x="617" y="2330" width="165" height="55" rx="4" fill="#080d25" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="699" y="2350" text-anchor="middle" fill="#a5b4fc" font-size="9" font-weight="600">FEATURE</text>
+<text x="699" y="2362" text-anchor="middle" fill="#a5b4fc" font-size="9" font-weight="600">ENGINEERING</text>
+<text x="699" y="2374" text-anchor="middle" fill="#818cf8" font-size="7.5">TF-IDF | embeddings | geo-feat</text>
+<line x1="782" y1="2357" x2="820" y2="2357" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#arr-indigo)"/>
+
+<rect x="823" y="2330" width="165" height="55" rx="4" fill="#080d25" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="905" y="2350" text-anchor="middle" fill="#a5b4fc" font-size="9" font-weight="600">MODEL</text>
+<text x="905" y="2362" text-anchor="middle" fill="#a5b4fc" font-size="9" font-weight="600">TRAINING</text>
+<text x="905" y="2374" text-anchor="middle" fill="#818cf8" font-size="7.5">XGBoost + BERT + RL</text>
+
+<!-- Row 1 → Row 2 transition -->
+<path d="M 988,2357 L 1010,2357 L 1010,2440 L 228,2440 L 228,2460" stroke="#4f46e5" stroke-width="1.5" fill="none" marker-end="url(#arr-indigo)"/>
+
+<!-- Row 2 boxes -->
+<rect x="205" y="2463" width="165" height="55" rx="4" fill="#080d25" stroke="#6366f1" stroke-width="1.5"/>
+<text x="287" y="2483" text-anchor="middle" fill="#a5b4fc" font-size="9" font-weight="600">VALIDATION</text>
+<text x="287" y="2495" text-anchor="middle" fill="#a5b4fc" font-size="9" font-weight="600">&amp; BIAS CHECK</text>
+<text x="287" y="2507" text-anchor="middle" fill="#818cf8" font-size="7.5">F1 | AUC | fairness audit</text>
+<line x1="370" y1="2490" x2="408" y2="2490" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#arr-indigo)"/>
+
+<rect x="411" y="2463" width="165" height="55" rx="4" fill="#080d25" stroke="#6366f1" stroke-width="1.5"/>
+<text x="493" y="2483" text-anchor="middle" fill="#a5b4fc" font-size="9" font-weight="600">MODEL</text>
+<text x="493" y="2495" text-anchor="middle" fill="#a5b4fc" font-size="9" font-weight="600">DEPLOYMENT</text>
+<text x="493" y="2507" text-anchor="middle" fill="#818cf8" font-size="7.5">Blue-green | canary rollout</text>
+<line x1="576" y1="2490" x2="614" y2="2490" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#arr-indigo)"/>
+
+<rect x="617" y="2463" width="215" height="55" rx="4" fill="#0c1030" stroke="#818cf8" stroke-width="2"/>
+<text x="724" y="2483" text-anchor="middle" fill="#c7d2fe" font-size="9.5" font-weight="600">CONTINUOUS</text>
+<text x="724" y="2495" text-anchor="middle" fill="#c7d2fe" font-size="9.5" font-weight="600">RETRAINING</text>
+<text x="724" y="2507" text-anchor="middle" fill="#818cf8" font-size="7.5">Drift detection → retrain trigger</text>
+<text x="724" y="2519" text-anchor="middle" fill="#818cf8" font-size="7.5">MLflow | Kubeflow pipeline</text>
+
+<!-- Continuous retraining loop back arrow -->
+<path d="M 724,2518 L 724,2560 L 287,2560 L 287,2518" stroke="#818cf8" stroke-width="1.5" fill="none" stroke-dasharray="4,3" marker-end="url(#arr-indigo)"/>
+<text x="506" y="2556" text-anchor="middle" fill="#818cf8" font-size="8.5" font-weight="600">◀ CONTINUOUS RETRAINING LOOP</text>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- LEGEND -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<rect x="5" y="2605" width="1710" height="90" rx="6" fill="#060c1a" stroke="#1a3a5c" stroke-width="1"/>
+<text x="860" y="2625" text-anchor="middle" fill="#4a7a9b" font-size="9.5" font-weight="600" letter-spacing="2">LEGEND</text>
+
+<!-- Process box -->
+<rect x="80" y="2635" width="80" height="28" rx="3" fill="#0a1e4a" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="120" y="2654" text-anchor="middle" fill="#93c5fd" font-size="8.5">PROCESS</text>
+<text x="175" y="2654" fill="#4a7a9b" font-size="8.5">Process Step</text>
+
+<!-- Formula box -->
+<rect x="310" y="2635" width="80" height="28" rx="3" fill="#0d0600" stroke="#f59e0b" stroke-width="2"/>
+<text x="350" y="2654" text-anchor="middle" fill="#fde68a" font-size="8.5">FORMULA</text>
+<text x="405" y="2654" fill="#4a7a9b" font-size="8.5">Formula Block</text>
+
+<!-- Decision diamond -->
+<polygon points="565,2649 590,2663 565,2677 540,2663" fill="#1a0a00" stroke="#fb923c" stroke-width="1.5"/>
+<text x="565" y="2667" text-anchor="middle" fill="#fde68a" font-size="7.5">DEC</text>
+<text x="625" y="2668" fill="#4a7a9b" font-size="8.5">Decision Gate</text>
+
+<!-- Flow arrow -->
+<line x1="780" y1="2649" x2="840" y2="2649" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-blue)"/>
+<text x="880" y="2654" fill="#4a7a9b" font-size="8.5">Data Flow</text>
+
+<!-- Dashed arrow -->
+<line x1="970" y1="2649" x2="1030" y2="2649" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-orange)"/>
+<text x="1070" y="2654" fill="#4a7a9b" font-size="8.5">Conditional Flow</text>
+
+<!-- Feedback arrow -->
+<line x1="1200" y1="2649" x2="1260" y2="2649" stroke="#f472b6" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr-feedback)"/>
+<text x="1300" y="2654" fill="#4a7a9b" font-size="8.5">Feedback / Loop</text>
+
+<!-- Version/build info -->
+<text x="860" y="2680" text-anchor="middle" fill="#1a3a5c" font-size="8" letter-spacing="2">BETTER PLATFORM — ARCHITECTURE v2.1 — ENTERPRISE EDITION — 2026</text>
+
+</svg>
+</div>
+</body>
+</html>
